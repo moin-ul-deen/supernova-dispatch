@@ -23,13 +23,13 @@
                 <div class="services-grid" style="grid-template-columns: 1fr; margin-bottom: 24px;">
                     <div class="glass-card">
                         <div class="eyebrow" style="margin-bottom: 8px;">24/7 Dispatch Hotline</div>
-                        <h3>+1 (800) 555-0199</h3>
+                        <h3><a href="tel:+15056317307" style="color: #fff; text-decoration: none;">(505)-631-7307</a></h3>
                         <p>Direct line for active carriers, broker check calls, and urgent after-hours load support.</p>
                     </div>
 
                     <div class="glass-card">
                         <div class="eyebrow amber" style="margin-bottom: 8px;">Packets & Billing Desk</div>
-                        <h3>dispatch@supernovadispatch.com</h3>
+                        <h3><a href="mailto:admin@supernovasol.com" style="color: #fff; text-decoration: none; word-break: break-all;">admin@supernovasol.com</a></h3>
                         <p>Send your MC Authority, W-9, Certificate of Insurance (COI), and Factoring NOA for instant setup.</p>
                     </div>
                 </div>
@@ -83,11 +83,11 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="phone">Phone Number *</label>
-                            <input type="tel" id="phone" name="phone" class="sn-input" value="{{ old('phone') }}" placeholder="+1 (555) 234-5678" required>
+                            <input type="tel" id="phone" name="phone" class="sn-input" value="{{ old('phone') }}" placeholder="(505)-631-7307" required>
                         </div>
                         <div class="form-group">
                             <label for="email">Email Address *</label>
-                            <input type="email" id="email" name="email" class="sn-input" value="{{ old('email') }}" placeholder="dispatch@carrier.com" required>
+                            <input type="email" id="email" name="email" class="sn-input" value="{{ old('email') }}" placeholder="admin@supernovasol.com" required>
                         </div>
                     </div>
 

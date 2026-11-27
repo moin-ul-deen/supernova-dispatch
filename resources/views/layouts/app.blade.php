@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Supernova Dispatch — Command Every Mile')</title>
     <meta name="description" content="@yield('meta_description', '24/7 American freight dispatch command for Dry Van, Reefer, Flatbed, and Box Truck carriers across all 48 states.')">
     <link rel="icon" type="image/png" href="{{ asset('assets/images/logo.png') }}">
@@ -12,9 +13,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="{{ asset('assets/css/hero-cinema.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/site-theme.css') }}">
+    <!-- CSS (with automatic cache busting) -->
+    <link rel="stylesheet" href="{{ asset('assets/css/hero-cinema.css') }}?v={{ filemtime(public_path('assets/css/hero-cinema.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/site-theme.css') }}?v={{ filemtime(public_path('assets/css/site-theme.css')) }}">
     @stack('styles')
 
     <!-- Core Animation Libraries -->
@@ -94,8 +95,8 @@
                 <div class="footer-col">
                     <h4>Operations Desk</h4>
                     <ul>
-                        <li><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
-                        <li><a href="mailto:dispatch@supernovadispatch.com">dispatch@supernovadispatch.com</a></li>
+                        <li><a href="tel:+15056317307">(505)-631-7307</a></li>
+                        <li><a href="mailto:admin@supernovasol.com">admin@supernovasol.com</a></li>
                         <li><span>Active 24/7 • All 48 Lower States</span></li>
                     </ul>
                 </div>
@@ -104,6 +105,7 @@
             <div class="footer-bottom">
                 <span>&copy; {{ date('Y') }} Supernova Dispatch LLC. All rights reserved.</span>
                 <span>No Forced Dispatch • Transparent Flat Fee</span>
+                <span>Powered by <a href="https://supernovasol.com/" target="_blank" rel="noopener noreferrer" style="color: #38BDF8; text-decoration: none; font-weight: 600;">Supernova Sol</a></span>
             </div>
         </div>
     </footer>

@@ -118,10 +118,16 @@ Route::post('/fleet-setup', function (Request $request) {
     ]);
 
     try {
-        $recipient = env('DISPATCH_ADMIN_EMAIL', config('mail.from.address', 'dispatch@supernovadispatch.com'));
+        $recipient = env('DISPATCH_ADMIN_EMAIL', 'admin@supernovasol.com');
         Mail::to($recipient)->send(new CarrierLeadMail($validated));
     } catch (\Throwable $e) {
         Log::error('Carrier Lead Email Failed: ' . $e->getMessage(), $validated);
+
+        $errorMsg = 'Could not submit right now. Please call our 24/7 desk directly at (505)-631-7307.';
+        if ($request->expectsJson()) {
+            return response()->json(['status' => 'error', 'message' => $errorMsg], 500);
+        }
+        return back()->withInput()->withErrors(['mail_error' => $errorMsg]);
     }
 
     $message = 'Application received! A senior Supernova dispatcher will call you within 15 minutes with live loads.';
