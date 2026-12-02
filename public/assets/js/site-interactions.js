@@ -1,11 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Transparent Over Entire Hero; Solid Glass Only After Hero Ends
+    // 1. Home Page: Transparent Over Entire Hero | Inner Pages: Solid Glass Immediately On Scroll
     const topNav = document.querySelector('.top-nav');
+    const isInnerPage = document.body.classList.contains('inner-page');
     const afterHeroSection = document.querySelector('.trust-strip') || document.querySelector('main > section:nth-of-type(2)');
 
     if (topNav) {
         function handleNavBackground() {
-            if (afterHeroSection) {
+            if (isInnerPage) {
+                topNav.classList.toggle('scrolled', window.scrollY > 10);
+            } else if (afterHeroSection) {
                 const triggerPoint = afterHeroSection.getBoundingClientRect().top;
                 if (triggerPoint <= 85) {
                     topNav.classList.add('scrolled');
@@ -20,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('scroll', handleNavBackground, { passive: true });
         handleNavBackground();
     }
-
+    
     // 2. Mobile Navigation Drawer
     const menuBtn = document.getElementById('mobile-menu-toggle');
     const drawer = document.getElementById('mobile-nav-drawer');
