@@ -81,7 +81,7 @@
                     <div>
                         <div class="eyebrow">Box Truck & Hotshot</div>
                         <h3>Regional & Expedited</h3>
-                        <div class="price-rate">6% <span>per booked load</span></div>
+                        <div class="price-rate">7% <span>per booked load</span></div>
                         <p class="section-desc" style="font-size: 0.85rem;">Built for 26' Box Trucks and Hotshot setups running high-turnaround lanes.</p>
                         <ul class="price-list">
                             <li>Dedicated Load Hunter & Route Planner</li>
