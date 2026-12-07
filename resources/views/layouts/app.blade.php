@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Supernova Dispatch — Command Every Mile')</title>
     <meta name="description" content="@yield('meta_description', '24/7 American freight dispatch command for Dry Van, Reefer, Flatbed, and Box Truck carriers across all 48 states.')">
+    <meta name="google-site-verification" content="86MMgYWN3yN280a17tES4ABPvvtSAreuIzOSS9PZaEc" />
     <link rel="icon" type="image/png" href="{{ asset('assets/images/logo.png') }}">
 
     <!-- Fonts -->
